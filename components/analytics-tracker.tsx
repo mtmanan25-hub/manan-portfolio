@@ -1,13 +1,12 @@
-
 "use client";
 
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 const VISITOR_KEY = "manan_visitor_id";
 
-export default function AnalyticsTracker() {
+function AnalyticsTrackerContent() {
     const pathname = usePathname();
 
     useEffect(() => {
@@ -50,7 +49,7 @@ export default function AnalyticsTracker() {
                     );
                 }
 
-                // New analytics: log every page visit with IP
+                // Log every page visit
                 const response = await fetch("/api/visitor-log", {
                     method: "POST",
                     headers: {
@@ -65,7 +64,6 @@ export default function AnalyticsTracker() {
                 if (!response.ok) {
                     console.error("Visitor log failed:", response.status);
                 }
-
             } catch (error) {
                 console.error("Analytics error:", error);
             }
@@ -75,6 +73,14 @@ export default function AnalyticsTracker() {
     }, [pathname]);
 
     return null;
+}
+
+export default function AnalyticsTracker() {
+    return (
+        <Suspense fallback={null}>
+            <AnalyticsTrackerContent />
+        </Suspense>
+    );
 }
 
 function getDeviceType() {

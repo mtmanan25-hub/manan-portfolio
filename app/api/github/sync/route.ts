@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
+import { connection } from "next/server";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
 export async function GET(request: Request) {
+  await connection();
+
   try {
     const authHeader = request.headers.get("authorization");
     const cronSecret = process.env.CRON_SECRET;

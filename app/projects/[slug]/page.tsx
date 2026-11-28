@@ -1,9 +1,10 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+
+export const instant = false;
 
 type Project = {
   title: string;
